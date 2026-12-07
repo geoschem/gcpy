@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Added `species_list` and `plot_strat_zonal_mean` arguments to `make_benchmark_wetdep_plots`
 - Added a section to `docs/source/Benchmarking.rst` describing how to download the observational data used in 1-year benchmarks
 - Added example script `gcpy/examples/timeseries/plot_point_timeseries.py`, plus documentation in `docs/source/Point-Timeseries.rst`
+- Added `--pct-floor` argument to `plot_point_timeseries.py`, which masks the percent difference where `Ref` is too close to zero to divide by
 
 ### Changed
 - Changed `gcpy/examples/dry_run/download_data.py` to read its YAML configuration file with `yaml.safe_load`
