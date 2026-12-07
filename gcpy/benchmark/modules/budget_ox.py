@@ -626,7 +626,7 @@ def print_budget(
     # Create the plot directory hierarchy if it doesn't already exist
     if os.path.isdir(globvars.dst) and not globvars.overwrite:
         err_str = "Pass overwrite=True to overwrite files in that directory"
-        print(f"Directory {globvars} exists. {err_str}")
+        print(f"Directory {globvars.dst} exists. {err_str}")
         return
     if not os.path.isdir(globvars.dst):
         os.makedirs(globvars.dst)

@@ -453,7 +453,7 @@ def compare_zonal_mean(
                 msg = "Met mata ust be passed to convert units to ug/m3."
                 raise ValueError(msg)
             if normalize_by_area:
-                msg = "Normalizing by area is now allowed if plotting ug/m3"
+                msg = "Normalizing by area is not allowed if plotting ug/m3"
                 raise ValueError(msg)
             if ds_refs[i].units != "ppb" or ds_devs[i].units != "ppb":
                 msg = "Units must be mol/mol if converting to ug/m3."
@@ -792,8 +792,8 @@ def compare_zonal_mean(
         vmax_dev = float(zm_dev.max())
 
         # Set vmin_both and vmax_both to use if match_cbar=True
-        vmin_both = np.min([vmin_ref, vmin_dev])
-        vmax_both = np.max([vmax_ref, vmax_dev])
+        vmin_both = np.nanmin([vmin_ref, vmin_dev])
+        vmax_both = np.nanmax([vmax_ref, vmax_dev])
 
         # ==============================================================
         # Test if Ref and/or Dev contain all zeroes or all NaNs.

@@ -117,7 +117,6 @@ options:
     # Benchmark plots
     #
     plot_conc: True
-    plot_drydep: True
     plot_wetdep: True
     plot_options:
       yaxis_units: "pressure"   # "pressure" or "level"

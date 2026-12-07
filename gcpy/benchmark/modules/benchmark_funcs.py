@@ -2668,38 +2668,38 @@ def make_benchmark_jvalue_plots(
             verbose=verbose
         )
 
-        # ==============================================================
-        # Write the lists of J-values that have significant differences,
-        # which we need to fill out the benchmark approval forms.
-        # ==============================================================
-        if sigdiff_files is not None:
-            for filename in sigdiff_files:
-                if "sfc" in plots:
-                    if "sfc" in filename:
-                        with open(filename, "a+", encoding=ENCODING) as f:
-                            print("* J-Values: ", file=f, end="")
-                            for v in diff_sfc:
-                                print(f"{v} ", file=f, end="")
-                            print(file=f)
-                            f.close()
+    # ==============================================================
+    # Write the lists of J-values that have significant differences,
+    # which we need to fill out the benchmark approval forms.
+    # ==============================================================
+    if sigdiff_files is not None:
+        for filename in sigdiff_files:
+            if "sfc" in plots:
+                if "sfc" in filename:
+                    with open(filename, "a+", encoding=ENCODING) as f:
+                        print("* J-Values: ", file=f, end="")
+                        for v in diff_sfc:
+                            print(f"{v} ", file=f, end="")
+                        print(file=f)
+                        f.close()
 
-                if "500" in plots:
-                    if "500" in filename:
-                        with open(filename, "a+", encoding=ENCODING) as f:
-                            print("* J-Values: ", file=f, end="")
-                            for v in diff_500:
-                                print(f"{v} ", file=f, end="")
-                            print(file=f)
-                            f.close()
+            if "500hpa" in plots:
+                if "500" in filename:
+                    with open(filename, "a+", encoding=ENCODING) as f:
+                        print("* J-Values: ", file=f, end="")
+                        for v in diff_500:
+                            print(f"{v} ", file=f, end="")
+                        print(file=f)
+                        f.close()
 
-                if "zonalmean" in plots or "zm" in plots:
-                    if "zonalmean" in filename or "zm" in filename:
-                        with open(filename, "a+", encoding=ENCODING) as f:
-                            print("* J-Values: ", file=f, end="")
-                            for v in diff_zm:
-                                print(f"{v} ", file=f, end="")
-                            print(file=f)
-                            f.close()
+            if "zonalmean" in plots or "zm" in plots:
+                if "zonalmean" in filename or "zm" in filename:
+                    with open(filename, "a+", encoding=ENCODING) as f:
+                        print("* J-Values: ", file=f, end="")
+                        for v in diff_zm:
+                            print(f"{v} ", file=f, end="")
+                        print(file=f)
+                        f.close()
 
     # -------------------------------------------
     # Clean up

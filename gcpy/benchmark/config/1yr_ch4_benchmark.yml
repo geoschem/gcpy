@@ -1,4 +1,4 @@
-&---
+---
 # =====================================================================
 # Benchmark configuration file (**EDIT AS NEEDED**)
 # customize in the following manner:
@@ -56,6 +56,8 @@ data:
       dir: GCC_ref
       outputs_subdir: OutputDir
       restarts_subdir: Restarts
+      logs_subdir: Logs
+      logs_template: "log.%Y%m%d"
       bmk_start: "2019-01-01T00:00:00"
       bmk_end: "2020-01-01T00:00:00"
     gchp:
@@ -63,6 +65,8 @@ data:
       dir: GCHP_ref
       outputs_subdir: OutputDir
       restarts_subdir: Restarts
+      logs_subdir: Logs
+      logs_template: "gchp.%Y%m%d_0000z.log"
       bmk_start: "2019-01-01T00:00:00"
       bmk_end: "2020-01-01T00:00:00"
       is_pre_14.0: False
@@ -73,6 +77,8 @@ data:
       dir: GCC_dev
       outputs_subdir: OutputDir
       restarts_subdir: Restarts
+      logs_subdir: Logs
+      logs_template: "log.%Y%m%d"
       bmk_start: "2019-01-01T00:00:00"
       bmk_end: "2020-01-01T00:00:00"
     gchp:
@@ -80,6 +86,8 @@ data:
       dir: GCHP_dev
       outputs_subdir: OutputDir
       restarts_subdir: Restarts
+      logs_subdir: Logs
+      logs_template: "gchp.%Y%m%d_0000z.log"
       bmk_start: "2019-01-01T00:00:00"
       bmk_end: "2020-01-01T00:00:00"
       is_pre_14.0: False
@@ -115,22 +123,41 @@ options:
   # outputs: Specifies the plots and tables to generate
   #
   outputs:
-    plot_conc: True
-    plot_emis: True
-    emis_table: True
-    plot_jvalues: False
+    #
+    # Benchmark plots
+    #
     plot_aod: False
+    plot_conc: True
     plot_drydep: False
-    mass_table: True
-    ops_budget_table: False
-    aer_budget_table: False
-    Ox_budget_table: False
-    ste_table: False
-    OH_metrics: True
+    plot_emis: True
+    plot_jvalues: False
+    plot_wetdep: False
+    plot_models_vs_obs: True
     plot_options:
       by_spc_cat: True
       by_hco_cat: True
       yaxis_units: "pressure"   # "pressure" or "level"
+    #
+    # Benchmark tables
+    #
+    aer_budget_table: False
+    emis_table: True
+    mass_accum_table: False
+    mass_table: True
+    Ox_budget_table: False
+    OH_metrics: False
+    ops_budget_table: False
+    ste_table: false # GCC only
+    summary_table: False
+    timing_table: True
+    #
+    # Comparison plots for selected collections
+    # (not normally used for benchmarks)
+    #
+    plot_budget: False
+    plot_2d_met: False
+    plot_3d_met: False
+    plot_uvflux: False
   #
   # n_cores: Specify the number of cores to use.
   # -1: Use $OMP_NUM_THREADS         cores

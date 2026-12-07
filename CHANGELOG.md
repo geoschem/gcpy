@@ -30,9 +30,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 - Fixed print statements for clarity in `gcpy/benchmark/modules/budget_ox.py`
+- Fixed the 1-year TransportTracers GCC vs. GCC strat-trop exchange table in `run_1yr_tt_benchmark.py`, which reported the Dev data in the Ref table
+- Fixed `run_benchmark.py` to read the GCC Dev date instead of the Ref date for the GCHP vs. GCC drydep and wetdep data
+- Fixed the serial (`n_cores: 1`) branch of the 1-year fullchem GCC vs. GCC mass tables in `run_1yr_fullchem_benchmark.py`, which created only 4 out of 13 tables
+- Fixed the seconds-per-month arguments of the 1-year fullchem GCC vs. GCC operations budget tables in `run_1yr_fullchem_benchmark.py`
+- Fixed bugs in `make_benchmark_jvalue_plots` so that (1) sigdiff lists are written even when `zonalmean` plots are not requested and (2) the 500hPa sigdiff list is written
+- Fixed the swapped `MAM` and `JJA` season definitions in `benchmark_models_vs_sondes.py`
+- Fixed `benchmark_models_vs_sondes.py` to (1) scale to ppbv only if the incoming units are `mol mol-1` and (2) pass `varname` to `plot_the_data`
+- Fixed `budget_tt.py` to select `time=0` from `Met_AREAM2` when computing `area_cm2` for GCHP
+- Fixed the `match_cbar` range in `compare_zonal_mean.py` to use `np.nanmin` and `np.nanmax`
+- Fixed typos in error messages in `compare_zonal_mean.py` and `budget_ox.py`
+- Fixed typo in `1yr_ch4_benchmark.yml`; Restored `logs_subdir`, `logs_template`, and output-switch entries (prevents a `KeyError`)
+- Fixed `run_benchmark.py` so that disabling the emissions and operations budget tables for one comparison no longer disables them for the later comparisons
 
 ### Removed
 - Removed example script `gcpy/examples/timeseries/plot_timeseries.py`, which is superseded by `plot_point_timeseries.py`
+- Removed unused `plot_drydep` option from `1yr_tt_benchmark.yml`
+- Removed unused `sanity_check_table` option from `1yr_fullchem_benchmark.yml`
 
 ## [1.8.1] - 2026-09-11
 ### Added

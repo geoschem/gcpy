@@ -843,7 +843,7 @@ def run_benchmark(config, bmk_year_ref, bmk_year_dev):
                 )
             else:
                 results = []
-                for mon in range(bmk_n_months):
+                for mon in range(len(mass_table_dates_dev)):
                     results.append(gcc_vs_gcc_mass_table(mon))
 
         # ==================================================================
@@ -875,8 +875,8 @@ def run_benchmark(config, bmk_year_ref, bmk_year_dev):
                     refpath,
                     config["data"]["dev"]["gcc"]["version"],
                     devpath,
-                    sec_per_month_ref[mon],
-                    sec_per_month_dev[mon],
+                    bmk_sec_per_month_ref[mon],
+                    bmk_sec_per_month_dev[mon],
                     spcdb_files,
                     benchmark_type=bmk_type,
                     label=f"at 01{bmk_mon_yr_strs_dev[mon]}",

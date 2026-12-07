@@ -149,7 +149,6 @@ options:
     Ox_budget_table: True
     OH_metrics: True
     ops_budget_table: False
-    sanity_check_table: True
     ste_table: True # GCC only
     summary_table: False
     timing_table: True

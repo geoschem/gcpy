@@ -268,7 +268,7 @@ class _GlobVars:
             area_m2 = self.ds_met["Met_AREAM2"].isel(time=0)
             area_m2 = reshape_MAPL_CS(area_m2)
             self.area_m2 = area_m2
-            self.area_cm2 = self.ds_met["Met_AREAM2"] * 1.0e4
+            self.area_cm2 = self.ds_met["Met_AREAM2"].isel(time=0) * 1.0e4
         else:
             self.area_m2 = self.ds_met["AREA"].isel(time=0)
             self.area_cm2 = self.area_m2 * 1.0e4
