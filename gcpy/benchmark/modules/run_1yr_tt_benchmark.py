@@ -582,7 +582,7 @@ def run_benchmark(config, bmk_year_ref, bmk_year_dev):
             # Ref
             make_benchmark_ste_table(
                 config["data"]["ref"]["gcc"]["version"],
-                devs,
+                refs,
                 int(bmk_year_ref),
                 dst=gcc_vs_gcc_tablesdir,
                 bmk_type=bmk_type,

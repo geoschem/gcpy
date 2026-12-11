@@ -372,6 +372,10 @@ def run_benchmark_default(config):
     # ======================================================================
     print_benchmark_info(config)
 
+    # Preserve original values of emis_table and ops_budget_table
+    orig_emis_table = config["options"]["outputs"]["emis_table"]
+    orig_ops_budget_table = config["options"]["outputs"]["ops_budget_table"]
+
     # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     # Create GCC vs GCC benchmark plots and tables
     # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -978,6 +982,9 @@ def run_benchmark_default(config):
         # ==================================================================
         spcdb_files = get_species_database_files(config, "gcc", "gchp")
 
+        config["options"]["outputs"]["emis_table"] = orig_emis_table
+        config["options"]["outputs"]["ops_budget_table"] = orig_ops_budget_table
+
         if not np.equal(gcc_dev_sec_diff, gchp_dev_sec_diff):
             print("Skipping GCHP vs GCC emissions tables and operations")
             print("budget tables because months are different lengths")
@@ -1298,7 +1305,7 @@ def run_benchmark_default(config):
             print("\n%%% Creating GCHP vs. GCC drydep plots %%%")
 
             # Filepaths
-            ref = get_filepath(gchp_vs_gcc_refdir, "DryDep", gcc_ref_date)
+            ref = get_filepath(gchp_vs_gcc_refdir, "DryDep", gcc_dev_date)
             dev = get_filepath(
                 gchp_vs_gcc_devdir,
                 "DryDep",
@@ -1339,7 +1346,7 @@ def run_benchmark_default(config):
                 ref = get_filepath(
                     gchp_vs_gcc_refdir,
                     collection,
-                    gcc_ref_date
+                    gcc_dev_date
                 )
                 dev = get_filepath(
                     gchp_vs_gcc_devdir,
@@ -1618,6 +1625,9 @@ def run_benchmark_default(config):
         # GCC vs GCC initialization & error checks
         # ==================================================================
         spcdb_files = get_species_database_files(config, "gchp", "gchp")
+
+        config["options"]["outputs"]["emis_table"] = orig_emis_table
+        config["options"]["outputs"]["ops_budget_table"] = orig_ops_budget_table
 
         if not np.equal(gchp_ref_sec_diff, gchp_dev_sec_diff):
             print("Skipping GCHP vs GCHP emissions tables and operations")

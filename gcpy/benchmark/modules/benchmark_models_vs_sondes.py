@@ -62,7 +62,14 @@ def get_ref_and_dev_model_data(
     dev_data = rename_speciesconc_to_speciesconcvv(dev_data)
 
     # Return the species of interest and convert to ppbv
-    return ref_data[varname]*1.0e9, dev_data[varname]*1.0e9
+    if "mol mol-1" in ref_data[varname].attrs["units"]:
+        ref_data[varname] *= 1.0e9
+        ref_data[varname].attrs["units"] = "ppbv"
+    if "mol mol-1" in dev_data[varname].attrs["units"]:
+        dev_data[varname] *= 1.0e9
+        dev_data[varname].attrs["units"] = "ppbv"
+
+    return ref_data[varname], dev_data[varname]
 
 
 def get_obs_ozone_data(file_path):
@@ -450,11 +457,10 @@ def plot_the_data(
     # Define seasons
     seasons = {
         'DJF': [12, 1, 2],
-        'JJA': [3, 4, 5],
-        'MAM': [6, 7, 8],
+        'MAM': [3, 4, 5],
+        'JJA': [6, 7, 8],
         'SON': [9, 10, 11]
     }
-
 
     # List of site names from N to S latitude
     sorted_sites = sort_sites_by_lat(obs_data)
@@ -625,4 +631,5 @@ def make_benchmark_models_vs_sondes_plots(
         dev_label,
         dev_data,
         dst,
+        varname,
     )
