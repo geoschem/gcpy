@@ -111,7 +111,7 @@ setup(
         "pylint==3.3.4",
         "pyproj==3.7.1",
         "python==3.13",
-        "pypdf==6.16.1",
+        "pypdf==7.0.0",
         "pytest==9.0.3",
         "requests==2.33.0",
         "scipy==1.15.2",
@@ -125,7 +125,7 @@ setup(
         "sphinxcontrib-bibtex==2.6.5",
         "sphinx-autobuild==2024.2.4",
         "myst-parser==5.0.0",
-        "docutils==0.21.2",
+        "docutils==0.23.1",
         "jinja2==3.1.6",
     ],
     classifiers = CLASSIFIERS
