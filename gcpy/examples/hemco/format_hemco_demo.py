@@ -98,7 +98,7 @@ def run_the_demo():
             )
         except Exception as error:
             print(f"format_hemco_dimensions_failed: {error}")
-            return data
+        return data
         
     # Let"s test this!
     data_fix = test_format_hemco_dimensions(data_fix)
