@@ -4,6 +4,11 @@ All notable changes to GCPy will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - TBD
+### Fixed
+- Fixed `format_hemco_dimensions` in `gcpy/community/format_hemco_data.py`, which renamed dimensions such as `latitude`, `longitude`, and `level` without their coordinates, and never checked that longitudes are monotonically increasing
+- Fixed `gcpy/examples/hemco/format_hemco_demo.py`, which stopped with a `TypeError` because the formatted dataset was not returned
+
 ## [1.8.1] - 2026-09-11
 ### Added
 - Added constants `CONSTANT_REL_TOL`, `CONSTANT_TOL_ULPS`, `NOISE_REL_TOL`, `REGRID_NOISE_REL_TOL` to `gcpy/plot/core.py`

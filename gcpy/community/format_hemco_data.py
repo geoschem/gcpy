@@ -62,8 +62,9 @@ def format_hemco_dimensions(
     # Require that dset is an xarray Dataset object
     verify_variable_type(dset, xr.Dataset)
 
-    # Force all dimension names to be lowercase
-    dset = dset.rename_dims(
+    # Force all dimension names to be lowercase.  NOTE: Use rename instead
+    # of rename_dims, so that coordinates are renamed with their dimensions.
+    dset = dset.rename(
         {k: k.lower() for k in dset.dims.keys() if k != k.lower()}
     )
 
@@ -154,9 +155,9 @@ def _format_lat(dset):
     dset : xarray.Dataset
         Updated dataset with COARDS-conforming latitude attributes.
     """
-    # If there is a dimension called latitude, rename it
+    # If there is a dimension called latitude, rename it (and its coordinate)
     if "latitude" in dset.dims.keys():
-        dset = dset.rename_dims({"latitude": "lat"})
+        dset = dset.rename({"latitude": "lat"})
 
     # Require that lat is a monotonically increasing dimension
     _check_required_dim(dset, "lat")
@@ -192,12 +193,12 @@ def _format_lon(dset):
     dset : xarray.Dataset
         Updated dataset with COARDS-conforming longitude attributes.
     """
-    # If there is a dimension called longitude, rename it
+    # If there is a dimension called longitude, rename it (and its coordinate)
     if "longitude" in dset.dims.keys():
-        dset = dset.rename_dims({"longitude": "lon"})
+        dset = dset.rename({"longitude": "lon"})
 
     # Require that lon is a monotonically increasing dimension
-    _check_required_dim(dset, "lat")
+    _check_required_dim(dset, "lon")
 
     # Update attributes to be COARDS-conforming
     dset["lon"].attrs = _update_variable_attributes(
@@ -324,9 +325,9 @@ def _format_lev(dset, lev_long_name, lev_units, lev_formula_terms, gchp):
     -----
     This function is relatively untested as of 2023/08/22 (HON).
     """
-    # If there is a dimension called level, rename it
+    # If there is a dimension called level, rename it (and its coordinate)
     if "level" in dset.dims.keys():
-        dset = dset.rename_dims({"level": "lev"})
+        dset = dset.rename({"level": "lev"})
 
     # Check whether both lev_formula_terms and lev["formula_terms"]
     # are present -- if so, warn and use the argument value.
