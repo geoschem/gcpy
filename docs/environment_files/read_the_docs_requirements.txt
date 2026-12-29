@@ -9,7 +9,7 @@
 #
 # --- Core Sphinx ---
 sphinx==8.2.3
-docutils==0.21.2
+docutils==0.23.1
 
 # --- Theme ---
 sphinx-rtd-theme==3.1.0
